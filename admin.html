@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="mg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mimi Admin - Panel</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@900&family=Poppins:wght@400;600;800&display=swap');
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #000 url('https://w0.peakpx.com/wallpaper/32/38/HD-wallpaper-one-piece-manga-collage-background.jpg') no-repeat center center fixed;
+            background-size: cover;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: white;
+        }
+
+        body::before {
+            content: "";
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.85); z-index: -1;
+        }
+
+        header {
+            width: 100%;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky; top: 0; background: rgba(0,0,0,0.5); z-index: 100;
+        }
+
+        .admin-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.5rem;
+            color: #fff;
+            text-transform: uppercase;
+            text-shadow: 2px 0 #ff0055, -2px 0 #00f2ff;
+        }
+
+        .icon-top { font-size: 1.3rem; color: #ff0055; cursor: pointer; }
+
+        /* --- LOGIN SECTION --- */
+        #login-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: #0b0d14; z-index: 2000;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+        }
+
+        .pass-container {
+            position: relative;
+            width: 80%; max-width: 300px;
+        }
+
+        #login-overlay input {
+            width: 100%;
+            padding: 12px 40px 12px 15px;
+            border-radius: 8px; border: 1px solid #00f2ff;
+            background: #1a1d29; color: #fff; font-size: 1rem;
+        }
+
+        .toggle-pass {
+            position: absolute; right: 10px; top: 50%;
+            transform: translateY(-50%);
+            color: #00f2ff; cursor: pointer;
+        }
+
+        /* --- MODAL STYLE (NEW) --- */
+        #custom-modal-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            display: none; justify-content: center; align-items: center;
+            z-index: 3000;
+        }
+
+        .modal-box {
+            background: #0d1117;
+            border: 2px solid #00f2ff;
+            border-radius: 15px;
+            padding: 25px;
+            width: 85%;
+            max-width: 350px;
+            text-align: center;
+            box-shadow: 0 0 20px rgba(0, 242, 255, 0.3);
+        }
+
+        .modal-box p { color: #fff; margin-bottom: 25px; font-size: 1rem; font-weight: 600; }
+
+        .modal-btns { display: flex; gap: 10px; justify-content: center; }
+
+        .modal-btn {
+            padding: 12px 20px; border-radius: 8px; border: none;
+            font-weight: 800; cursor: pointer; text-transform: uppercase;
+            font-size: 0.8rem; flex: 1;
+        }
+
+        .btn-confirm { background: #ff0055; color: white; }
+        .btn-cancel { background: #333; color: white; }
+        .btn-ok { background: #00f2ff; color: #000; }
+
+        /* --- CARD DESIGN --- */
+        .order-container { width: 95%; max-width: 450px; margin: 20px 0; }
+        .order-card {
+            background: #0d0d0d; border-radius: 25px; padding: 20px;
+            position: relative; border: 1px solid #222; margin-bottom: 15px;
+        }
+        .close-btn {
+            position: absolute; top: 15px; right: 15px; background: #44001a;
+            width: 30px; height: 30px; border-radius: 50%; display: flex;
+            align-items: center; justify-content: center; color: #ff3e81;
+            font-weight: 800; font-size: 0.8rem; cursor: pointer;
+        }
+
+        .label-text { color: #00f2ff; font-size: 0.9rem; font-weight: 700; margin-bottom: 4px; display: block; }
+        .data-text { font-size: 1rem; font-weight: 600; color: #fff; margin-bottom: 15px; }
+        .order-time { font-size: 0.7rem; color: #666; margin-bottom: 10px; }
+        .button-group { display: flex; gap: 10px; }
+        .btn { flex: 1; padding: 12px; border-radius: 12px; border: none; font-size: 0.85rem; font-weight: 800; cursor: pointer; }
+        .btn-encours { background: #ff9800; color: #000; }
+        .btn-termine { background: #00c853; color: #000; }
+        .empty-msg { text-align: center; color: #444; margin-top: 100px; font-size: 0.9rem; }
+    </style>
+</head>
+<body>
+
+    <div id="custom-modal-overlay">
+        <div class="modal-box" id="modal-content"></div>
+    </div>
+
+    <div id="login-overlay">
+        <h2 style="margin-bottom: 20px; font-family: 'Orbitron'; color: #00f2ff; font-size: 1.2rem;">ADMIN ACCESS</h2>
+        <div class="pass-container">
+            <input type="password" id="pass" placeholder="Kaody...">
+            <i class="fa-solid fa-eye toggle-pass" onclick="togglePassword()"></i>
+        </div>
+        <button onclick="checkPass()" style="margin-top: 20px; padding: 10px 40px; background: #00f2ff; border: none; border-radius: 8px; font-weight: bold; cursor: pointer;">OK</button>
+    </div>
+
+    <header>
+        <i class="fa-solid fa-power-off icon-top" onclick="location.reload()"></i>
+        <div class="admin-title">mimi ADMIN</div>
+        <i class="fa-solid fa-trash-can icon-top" style="opacity:0.5" onclick="clearAll()"></i>
+    </header>
+
+    <div class="order-container" id="admin-list"></div>
+
+    <script>
+        const AUTH_CODE = "malagasy+261";
+
+        // --- CUSTOM MODAL ENGINE ---
+        function showModal(message, type, onConfirm = null) {
+            const overlay = document.getElementById('custom-modal-overlay');
+            const content = document.getElementById('modal-content');
+            overlay.style.display = 'flex';
+
+            if (type === 'confirm') {
+                content.innerHTML = `
+                    <p>${message}</p>
+                    <div class="modal-btns">
+                        <button class="modal-btn btn-cancel" onclick="closeModal()">TSIA</button>
+                        <button class="modal-btn btn-confirm" id="modal-ok-btn">ENY</button>
+                    </div>
+                `;
+                document.getElementById('modal-ok-btn').onclick = () => {
+                    onConfirm();
+                    closeModal();
+                };
+            } else {
+                content.innerHTML = `
+                    <p>${message}</p>
+                    <button class="modal-btn btn-ok" onclick="closeModal()">D'ACCORD</button>
+                `;
+            }
+        }
+
+        function closeModal() {
+            document.getElementById('custom-modal-overlay').style.display = 'none';
+        }
+
+        // --- LOGIC ---
+        function togglePassword() {
+            const p = document.getElementById('pass');
+            const icon = document.querySelector('.toggle-pass');
+            if(p.type === "password") {
+                p.type = "text";
+                icon.classList.replace('fa-eye', 'fa-eye-slash');
+            } else {
+                p.type = "password";
+                icon.classList.replace('fa-eye-slash', 'fa-eye');
+            }
+        }
+
+        function checkPass() {
+            if(document.getElementById('pass').value === AUTH_CODE) {
+                document.getElementById('login-overlay').style.display = 'none';
+                loadOrders();
+            } else {
+                showModal("Kaody diso!", "alert");
+            }
+        }
+
+        function loadOrders() {
+            const orders = JSON.parse(localStorage.getItem('mimi_orders') || '[]');
+            const container = document.getElementById('admin-list');
+            
+            if(orders.length === 0) {
+                container.innerHTML = '<p class="empty-msg">Tsy misy commande ato...</p>';
+                return;
+            }
+
+            container.innerHTML = orders.map((o, index) => `
+                <div class="order-card">
+                    <div class="close-btn" onclick="deleteOrder(${index})">X</div>
+                    <div class="order-time"><i class="fa-regular fa-clock"></i> ${o.date}</div>
+                    <span class="label-text">Référence:</span>
+                    <div class="data-text" style="color: #ffc107;">${o.ref}</div>
+                    <span class="label-text">UID Gaming:</span>
+                    <div class="data-text">${o.uid} <span style="font-size:0.8rem; color:#888;">(${o.pseudo})</span></div>
+                    <div class="button-group">
+                        <button class="btn btn-encours" onclick="updateStatus(${index}, 'En cours')">EN COURS</button>
+                        <button class="btn btn-termine" onclick="updateStatus(${index}, 'Terminé')">TERMINÉ</button>
+                    </div>
+                    <div style="margin-top:10px; font-size:0.7rem; color: ${o.status === 'Terminé' ? '#00c853' : '#ff9800'}">
+                        Statut: <b>${o.status}</b>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function updateStatus(index, status) {
+            let orders = JSON.parse(localStorage.getItem('mimi_orders') || '[]');
+            orders[index].status = status;
+            localStorage.setItem('mimi_orders', JSON.stringify(orders));
+            loadOrders();
+        }
+
+        function deleteOrder(index) {
+            showModal("Hofafana ity commande ity?", "confirm", () => {
+                let orders = JSON.parse(localStorage.getItem('mimi_orders') || '[]');
+                orders.splice(index, 1);
+                localStorage.setItem('mimi_orders', JSON.stringify(orders));
+                loadOrders();
+            });
+        }
+
+        function clearAll() {
+            showModal("Hofafana daholo VE ny commande rehetra?", "confirm", () => {
+                localStorage.removeItem('mimi_orders');
+                loadOrders();
+            });
+        }
+
+    </script>
+    
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+
+<script>
+const firebaseConfig = {
+  apiKey: "AIzaSyAOOnBDrFpofaRucEeuxDoxMWMF793HXkQ",
+  authDomain: "ampela-3b6c3.firebaseapp.com",
+  databaseURL: "https://ampela-3b6c3-default-rtdb.firebaseio.com",
+  projectId: "ampela-3b6c3",
+  storageBucket: "ampela-3b6c3.appspot.com",
+  messagingSenderId: "868282996846",
+  appId: "1:868282996846:web:9a193de7425106bf7eae7f"
+};
+
+firebase.initializeApp(firebaseConfig);
+const db = firebase.firestore();
+
+async function loadOrders() {
+    const snapshot = await db.collection("orders").get();
+
+    let html = "";
+
+    snapshot.forEach(doc => {
+        const o = doc.data();
+
+        html += `
+        <div>
+            ${o.name} - ${o.product} (${o.quantity}) - ${o.status}
+            <button onclick="confirmOrder('${doc.id}')">Confirmer</button>
+        </div>
+        `;
+    });
+
+    document.getElementById("orders").innerHTML = html;
+}
+
+async function confirmOrder(id) {
+    await db.collection("orders").doc(id).update({
+        status: "confirmé"
+    });
+
+    loadOrders();
+}
+
+loadOrders();
+</script>
+</body>
+</html>

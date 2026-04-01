@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Mi Mi Kiosgamer - Boutique Officielle</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Poppins:wght@300;500;700;800&display=swap');
+
+        :root {
+            --accent: #00f2ff;
+            --bg-dark: #0b0d14;
+            --card-dark: rgba(26, 29, 41, 0.9);
+            --garena-red: #ff3e3e;
+            --btn-purple: #a45eff;
+            --text-gray: #a0aec0;
+            --gold: #ffc107;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body { 
+            font-family: 'Poppins', sans-serif; 
+            background: url('https://i.supaimg.com/e4e531d5-c9b8-4b02-a509-7ba192b7fed8/028a439f-08ca-4ffd-9b51-2c496e25eed8.png') no-repeat center center fixed;
+            background-size: cover;
+            color: #ffffff; 
+            padding-bottom: 130px; 
+        }
+
+        body::before {
+            content: "";
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.7); z-index: -1;
+        }
+
+        #notification-box {
+            position: fixed; top: -100px; left: 50%; transform: translateX(-50%);
+            background: var(--accent); color: #000; padding: 15px 25px;
+            border-radius: 10px; font-weight: 700; z-index: 3000;
+            transition: 0.5s; box-shadow: 0 5px 20px rgba(0,242,255,0.4);
+            width: 90%; text-align: center;
+        }
+
+        header {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 15px 20px; background: rgba(22, 26, 38, 0.95); border-bottom: 1px solid var(--accent);
+            position: sticky; top: 0; z-index: 1000;
+        }
+        .logo-img { width: 35px; height: 35px; border-radius: 8px; border: 1px solid var(--accent); }
+        .site-title { font-family: 'Orbitron'; color: var(--accent); font-size: 0.8rem; letter-spacing: 1px; }
+        .hist-btn { color: white; font-size: 1.2rem; cursor: pointer; }
+
+        /* Style spécifique pour la bannière GIF */
+        .banner-container {
+            width: 92%;
+            margin: 15px auto 0;
+            border-radius: 15px;
+            overflow: hidden;
+            border: 1px solid var(--accent);
+            box-shadow: 0 0 15px rgba(0, 242, 255, 0.2);
+        }
+        .banner-container img {
+            width: 100%;
+            display: block;
+        }
+
+        #login-section { width: 92%; margin: 15px auto 20px; background: var(--card-dark); border-radius: 15px; padding: 25px; border: 1px solid #30364d; }
+        .cat-title { font-family: 'Orbitron'; font-size: 0.75rem; color: var(--accent); margin: 25px 15px 15px; border-left: 4px solid var(--accent); padding-left: 12px; text-transform: uppercase; letter-spacing: 1px; }
+
+        .input-item { margin-bottom: 18px; }
+        .input-item label { display: block; font-size: 0.75rem; color: var(--text-gray); margin-bottom: 8px; }
+        .input-item input { width: 100%; padding: 14px; border-radius: 10px; border: 1px solid #30364d; background: #0b0d14; color: white; outline: none; }
+        .btn-login { width: 100%; padding: 15px; background: var(--garena-red); color: white; border: none; border-radius: 10px; font-weight: 800; cursor: pointer; text-transform: uppercase; }
+
+        #account-display { display: none; }
+        .white-card { background: #ffffff; width: 92%; margin: 15px auto 25px; border-radius: 15px; padding: 18px; display: flex; align-items: center; gap: 15px; color: #1a1d29; position: relative; }
+        .pdp-box { width: 60px; height: 60px; border-radius: 50%; overflow: hidden; background: #000; }
+        .pdp-box img { width: 100%; height: 100%; object-fit: cover; }
+        .logout-link { position: absolute; right: 18px; top: 18px; color: var(--garena-red); font-size: 0.75rem; font-weight: 800; text-decoration: none; }
+
+        .grid-container { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; padding: 0 15px; }
+        .offer-card { 
+            background: var(--card-dark); border-radius: 15px; padding: 15px 10px; 
+            text-align: center; border: 1px solid rgba(255,255,255,0.1); position: relative; 
+            transition: 0.3s;
+        }
+        .offer-card img { width: 55px; margin-bottom: 8px; border-radius: 8px; }
+        .price-box { background: #000; padding: 8px; border-radius: 8px; font-weight: 800; font-size: 0.8rem; color: #fff; margin-top: 8px; }
+        .bonus-tag { position: absolute; top: 8px; right: 10px; color: var(--gold); font-weight: 800; font-size: 0.7rem; }
+
+        .pay-box { background: #1a1d29; border: 1px solid var(--accent); padding: 20px; border-radius: 15px; margin: 15px; display: none; }
+        .btn-dial { display: block; background: var(--gold); color: #000; text-decoration: none; text-align: center; padding: 14px; border-radius: 10px; font-weight: 800; margin: 15px 0; font-size: 0.8rem; }
+        .pay-info-name { background: rgba(255, 255, 255, 0.1); padding: 10px; border-radius: 8px; margin-bottom: 10px; text-align: center; border-left: 3px solid var(--gold); }
+
+        .footer-nav { 
+            position: fixed; bottom: 0; left: 0; right: 0; 
+            background: #161a26; padding: 15px 25px; 
+            display: flex; justify-content: space-between; align-items: center; 
+            border-top: 2px solid var(--accent); z-index: 1000;
+        }
+        .btn-order { background: var(--btn-purple); color: white; border: none; padding: 14px 25px; border-radius: 12px; font-weight: 800; font-size: 0.8rem; }
+        .diam-label { color: var(--accent); font-weight: bold; font-size: 0.65rem; }
+
+        #hist-modal {
+            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.9); z-index: 2000; padding: 20px; overflow-y: auto;
+        }
+        .hist-item { background: #1a1d29; padding: 15px; border-radius: 10px; margin-bottom: 10px; border: 1px solid #333; font-size: 0.8rem; }
+    </style>
+</head>
+<body>
+
+    <div id="notification-box">Message ici</div>
+
+    <header>
+        <div style="display:flex; align-items:center; gap:10px;">
+            <img src="https://i.supaimg.com/e6e20408-8b9f-4e9b-9fad-5a7d7829f287/55003d67-edec-43aa-b9f1-bb1ccafccbe6.jpg" class="logo-img">
+            <div class="site-title">MI MI KIOSGAMER</div>
+        </div>
+        <i class="fa-solid fa-clock-rotate-left hist-btn" onclick="toggleHist()"></i>
+    </header>
+
+    <div class="banner-container">
+        <img src="https://i.supaimg.com/e4e531d5-c9b8-4b02-a509-7ba192b7fed8/6f150d43-9bb4-461d-a967-cc8d507091d4.gif" alt="Banner Promotion">
+    </div>
+
+    <div id="hist-modal">
+        <div style="display:flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+            <h3>HISTORIQUE</h3>
+            <i class="fa-solid fa-xmark" style="font-size: 1.5rem;" onclick="toggleHist()"></i>
+        </div>
+        <div id="hist-list">
+            <p style="text-align:center; color: #666;">Aucune commande trouvée.</p>
+        </div>
+    </div>
+
+    <div id="login-section">
+        <div class="cat-title" style="margin-left:0; margin-top:0;">VÉRIFICATION COMPTE</div>
+        <div class="input-item">
+            <label>PLAYER ID (UID)</label>
+            <input type="number" id="uid-field" placeholder="Ex: 55415555">
+        </div>
+        <div class="input-item">
+            <label>NOM D'UTILISATEUR (PSEUDO)</label>
+            <input type="text" id="pseudo-field" placeholder="Pseudo en jeu">
+        </div>
+        <button class="btn-login" onclick="doLogin()">CONTINUER</button>
+    </div>
+
+    <div id="account-display">
+        <div class="white-card">
+            <a href="javascript:location.reload()" class="logout-link">QUITTER</a>
+            <div class="pdp-box"><img src="https://i.supaimg.com/e6e20408-8b9f-4e9b-9fad-5a7d7829f287/55003d67-edec-43aa-b9f1-bb1ccafccbe6.jpg"></div>
+            <div>
+                <b id="disp-pseudo" style="font-size: 1.1rem; color: #111;">---</b>
+                <p style="font-size:0.8rem; color: #555;">Player ID: <span id="disp-uid">---</span></p>
+            </div>
+        </div>
+
+        <div class="cat-title">DIAMANTS FREE FIRE</div>
+        <div class="grid-container" id="diamonds-grid"></div>
+
+        <div class="cat-title">LEVEL UP PASS</div>
+        <div class="grid-container" id="levels-grid"></div>
+
+        <div class="cat-title">MEMBERSHIP</div>
+        <div class="grid-container">
+            <div class="offer-card" onclick="selectOffer('Weekly Membership', '10.500 AR', 10500)">
+                <img src="https://i.supaimg.com/e6e20408-8b9f-4e9b-9fad-5a7d7829f287/ef24e980-ed33-454c-8ef5-39c08b1c5d98.jpg">
+                <div style="font-size:0.8rem; font-weight: 700;">WEEKLY</div>
+                <span class="diam-label">450 Diams</span>
+                <div class="price-box">10.500 AR</div>
+            </div>
+            <div class="offer-card" onclick="selectOffer('Monthly Membership', '48.000 AR', 48000)">
+                <img src="https://i.supaimg.com/e6e20408-8b9f-4e9b-9fad-5a7d7829f287/ef24e980-ed33-454c-8ef5-39c08b1c5d98.jpg">
+                <div style="font-size:0.8rem; font-weight: 700;">MONTHLY</div>
+                <span class="diam-label">2600 Diams</span>
+                <div class="price-box">48.000 AR</div>
+            </div>
+        </div>
+
+        <div id="payment-ui" style="display:none; margin-bottom: 60px;">
+            <div class="cat-title">MODE DE PAIEMENT</div>
+            <div class="grid-container">
+                <div class="offer-card" onclick="selectPay('MVola', '0346615939', '*111*1*2*0346615939*')">
+                    <img src="https://i.supaimg.com/e4e531d5-c9b8-4b02-a509-7ba192b7fed8/505d2ae1-5d46-4cf5-ac38-495c7e2d661f.jpg" style="border-radius: 50%;">
+                    <div style="font-weight: 800; font-size: 0.8rem; color: #00e676;">MVOLA</div>
+                </div>
+                <div class="offer-card" onclick="selectPay('Airtel', '0337294466', '*114*1*1*0337294466*')">
+                    <img src="https://i.supaimg.com/e6e20408-8b9f-4e9b-9fad-5a7d7829f287/03870d8c-48e1-4f82-9329-dc0258ed4b78.png" style="width: 60px;">
+                    <div style="font-weight: 800; font-size: 0.8rem; color: #ff3d00;">AIRTEL</div>
+                </div>
+            </div>
+            <div class="pay-box" id="pay-box">
+                <div class="pay-info-name">
+                    <span style="font-size:0.7rem; color:var(--text-gray);">RÉCEPTEUR:</span><br>
+                    <b style="color:var(--gold); font-size:0.9rem;">RAHOLIMANANA BABY</b>
+                </div>
+                <p id="pay-dest" style="font-size:0.85rem; margin-bottom:8px;">Vers: <b>---</b></p>
+                <p style="font-size:0.85rem">Montant: <b id="pay-amt" style="color:var(--accent)">0 AR</b></p>
+                <a href="#" class="btn-dial" id="dial-link"><i class="fa-solid fa-phone"></i> TRANSFERT USSD</a>
+                <div class="input-item" style="margin-top: 15px;">
+                    <label>RÉFÉRENCE DE TRANSACTION</label>
+                    <input type="text" id="ref-field" placeholder="Ex: Voatagjj1000">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer-nav">
+        <div>
+            <span style="font-size:0.65rem; color:var(--text-gray); font-weight: 700;">TOTAL</span><br>
+            <b id="foot-price" style="color: var(--accent); font-size: 1.1rem;">0 AR</b>
+        </div>
+        <button class="btn-order" onclick="sendOrder()">COMMANDER</button>
+    </div>
+
+    <script>
+        let finalUID="", finalPseudo="", selectedOffer="", selectedPrice="", rawPrice=0, method="";
+
+        function notify(msg) {
+            const box = document.getElementById('notification-box');
+            box.innerText = msg;
+            box.style.top = "20px";
+            setTimeout(() => { box.style.top = "-100px"; }, 3000);
+        }
+
+        function doLogin() {
+            finalUID = document.getElementById('uid-field').value;
+            finalPseudo = document.getElementById('pseudo-field').value;
+            if(!finalUID || !finalPseudo) return notify("Veuillez remplir l'UID et le Pseudo!");
+            document.getElementById('disp-uid').innerText = finalUID;
+            document.getElementById('disp-pseudo').innerText = finalPseudo;
+            document.getElementById('login-section').style.display = "none";
+            document.getElementById('account-display').style.display = "block";
+            window.scrollTo(0,0);
+        }
+
+        function selectOffer(name, price, raw) {
+            selectedOffer = name; selectedPrice = price; rawPrice = raw;
+            document.getElementById('foot-price').innerText = price;
+            document.getElementById('pay-amt').innerText = price;
+            document.getElementById('payment-ui').style.display = "block";
+            document.getElementById('payment-ui').scrollIntoView({behavior:'smooth'});
+        }
+
+        function selectPay(name, num, ussd) {
+            method = name;
+            document.getElementById('pay-box').style.display = "block";
+            document.getElementById('pay-dest').innerHTML = `Numéro ${name}: <b style="color:white">${num}</b>`;
+            const code = ussd + rawPrice + encodeURIComponent('#');
+            document.getElementById('dial-link').href = "tel:" + code;
+        }
+
+        function sendOrder() {
+            const ref = document.getElementById('ref-field').value;
+            if(!selectedOffer) return notify("Veuillez choisir un pack !");
+            if(!method || !ref) return notify("Veuillez finaliser le paiement !");
+            
+            const orders = JSON.parse(localStorage.getItem('mimi_orders') || '[]');
+            orders.unshift({ 
+                date: new Date().toLocaleString(), 
+                item: selectedOffer, 
+                price: selectedPrice, 
+                status: 'En attente',
+                uid: finalUID,
+                pseudo: finalPseudo,
+                ref: ref
+            });
+            localStorage.setItem('mimi_orders', JSON.stringify(orders));
+
+            notify("Commande envoyée avec succès !");
+            setTimeout(() => { location.reload(); }, 2000);
+        }
+
+        function toggleHist() {
+            const modal = document.getElementById('hist-modal');
+            modal.style.display = (modal.style.display === "block") ? "none" : "block";
+            if(modal.style.display === "block") renderHistory();
+        }
+
+        function renderHistory() {
+            const list = document.getElementById('hist-list');
+            const orders = JSON.parse(localStorage.getItem('mimi_orders') || '[]');
+            if(orders.length === 0) return;
+            
+            list.innerHTML = orders.map(o => `
+                <div class="hist-item">
+                    <div style="color:var(--accent); font-weight:700; display:flex; justify-content:space-between;">
+                        <span>${o.item}</span>
+                        <span style="color:var(--gold);">${o.status}</span>
+                    </div>
+                    <div style="font-size:0.75rem; margin: 5px 0; color:#eee;">
+                        UID: <b>${o.uid || '---'}</b> | Pseudo: <b>${o.pseudo || '---'}</b>
+                    </div>
+                    <div style="font-size:0.7rem; color:var(--text-gray);">
+                        Réf: <span style="color:var(--accent);">${o.ref || '---'}</span>
+                    </div>
+                    <div style="display:flex; justify-content:space-between; margin-top:5px; font-size:0.7rem; border-top:1px solid #333; padding-top:5px;">
+                        <span>${o.date}</span>
+                        <b style="color:white;">${o.price}</b>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        const dTarifs = [ {n: '110 Diams', p: '4.650 AR', r: 4650, b: '+10'}, {n: '220 Diams', p: '9.300 AR', r: 9300, b: '+20'}, {n: '330 Diams', p: '13.950 AR', r: 13950, b: '+30'}, {n: '440 Diams', p: '18.600 AR', r: 18600, b: '+40'}, {n: '550 Diams', p: '23.250 AR', r: 23250, b: '+50'} ];
+        document.getElementById('diamonds-grid').innerHTML = dTarifs.map(t => `<div class="offer-card" onclick="selectOffer('${t.n}', '${t.p}', ${t.r})"><span class="bonus-tag">${t.b}</span><img src="https://i.supaimg.com/e6e20408-8b9f-4e9b-9fad-5a7d7829f287/fcf5ec03-e53e-4588-b078-ce4908e9d843.png"><div style="font-size:0.8rem; font-weight: 700;">${t.n}</div><div class="price-box">${t.p}</div></div>`).join('');
+        
+        const lTarifs = [ {l: 'NIV 6', d: '120 [💎]', p: '3.500 AR', r: 3500}, {l: 'NIV 10', d: '200 [💎]', p: '4.500 AR', r: 4500}, {l: 'NIV 15', d: '200 [💎]', p: '4.500 AR', r: 4500}, {l: 'NIV 20', d: '200 [💎]', p: '4.500 AR', r: 4500}, {l: 'NIV 25', d: '200 [💎]', p: '4.500 AR', r: 4500}, {l: 'NIV 30', d: '350[💎]', p: '6.500 AR', r: 6500} ];
+        document.getElementById('levels-grid').innerHTML = lTarifs.map(lev => `<div class="offer-card" onclick="selectOffer('Level Up ${lev.l}', '${lev.p}', ${lev.r})"><img src="https://i.supaimg.com/e6e20408-8b9f-4e9b-9fad-5a7d7829f287/52345434-7e9d-49e3-9388-dfee3f778444.jpg"><div style="font-size:0.75rem; font-weight: 700;">${lev.l}</div><span class="diam-label">${lev.d}</span><div class="price-box">${lev.p}</div></div>`).join('');
+    </script>
+    
+    <!-- Firebase -->
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+
+<script>
+const firebaseConfig = {
+   apiKey: "AIzaSyAOOnBDrFpofaRucEeuxDoxMWMF793HXkQ",
+  authDomain: "ampela-3b6c3.firebaseapp.com",
+  databaseURL: "https://ampela-3b6c3-default-rtdb.firebaseio.com",
+  projectId: "ampela-3b6c3",
+  storageBucket: "ampela-3b6c3.appspot.com",
+  messagingSenderId: "868282996846",
+  appId: "1:868282996846:web:9a193de7425106bf7eae7f"
+};
+
+firebase.initializeApp(firebaseConfig);
+const db = firebase.firestore();
+</script>
+
+</body>
+</html>
